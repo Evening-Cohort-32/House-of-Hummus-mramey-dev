@@ -1,0 +1,25 @@
+Table entrees {
+id integer [pk]
+entreeName varchar
+price decimal
+}
+
+Table vegetables {
+id integer [pk]
+type varchar
+price decimal}
+
+Table sides {
+id integer [pk]
+title varchar
+price decimal}
+
+Table purchases {
+id integer [pk]
+entreeId integer
+vegetableId integer
+sideId integer}
+
+Ref: purchases.entreeId > entrees.id
+Ref: purchases.vegetableId > vegetables.id
+Ref: purchases.sideId > sides.id

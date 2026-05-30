@@ -1,10 +1,14 @@
-import { FoodTruck } from "./FoodTruck.js"
+import { FoodTruck } from "./FoodTruck.js";
+import "./TransientState.js";
 
-const mainContainer = document.querySelector("#container")
+const mainContainer = document.querySelector("#container");
 
-const renderAllHTML = () => {
-    mainContainer.innerHTML = FoodTruck()
-}
+const renderAllHTML = async () => {
+  mainContainer.innerHTML = await FoodTruck();
+};
 
-renderAllHTML()
+renderAllHTML();
 
+document.addEventListener("stateChanged", () => {
+  renderAllHTML();
+});
